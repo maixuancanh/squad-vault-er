@@ -1,0 +1,12 @@
+node_modules
+.next
+target
+.keys
+.tools
+.codegraph
+*.log
+*.err.log
+.env
+.env.*
+Cargo.lock
+programs/**/target

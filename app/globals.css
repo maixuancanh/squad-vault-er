@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --w95: rgba(255, 255, 255, 0.95);
+  --w90: rgba(255, 255, 255, 0.90);
+  --w70: rgba(255, 255, 255, 0.70);
+  --w50: rgba(255, 255, 255, 0.50);
+  --w35: rgba(255, 255, 255, 0.35);
+  --w20: rgba(255, 255, 255, 0.20);
+  --w12: rgba(255, 255, 255, 0.12);
+  --w05: rgba(255, 255, 255, 0.05);
+  
+  --site-orange: #FF5218;
+  --site-green: #10B981;
+  --display: 'Bricolage Grotesque', sans-serif;
+  --body: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--w90);
+  font-family: var(--body);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* Hide native HTML5 Number Spinner Arrows */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ── AMBIENT AP COLLECTIVE GRID & GLOBAL MOUSE SPOTLIGHT ── */
+.grid-lines {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--w05) 1px, transparent 1px),
+    linear-gradient(90deg, var(--w05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* ── GLOBAL MOUSE GLOW SPHERE ── */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    650px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(255, 82, 24, 0.15),
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+}
+
+/* ── AP COLLECTIVE CARD MOUSE GLOW & 3D TILT ── */
+.ap-glow-card {
+  position: relative;
+  background: var(--black);
+  border: 1px solid var(--w12);
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.ap-glow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 82, 24, 0.18),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.ap-glow-card:hover::before {
+  opacity: 1;
+}
+
+/* Bright border glow at cursor coordinate */
+.ap-glow-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 82, 24, 0.75),
+    rgba(255, 255, 255, 0.12) 40%,
+    transparent 75%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.ap-glow-card:hover::after {
+  opacity: 1;
+}
+
+.ap-glow-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 30px -10px rgba(255, 82, 24, 0.2);
+}
+
+.ap-glow-card:focus-within {
+  transform: none !important;
+}
+
+/* ── AP COLLECTIVE FLOATING NAVBAR ── */
+.nav-shell {
+  position: fixed;
+  top: 24px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  transition: top 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s ease;
+}
+
+.nav-shell.scrolled .nav-pill {
+  transform: scale(0.96);
+  background: rgba(8, 8, 8, 0.92);
+  border-color: rgba(255, 82, 24, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 82, 24, 0.15);
+}
+
+.nav-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1180px;
+  background: rgba(10, 10, 10, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--w12);
+  border-radius: 20px;
+  padding: 12px 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── BUTTONS ── */
+.btn-ap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-ap-primary {
+  background: var(--white);
+  color: var(--black);
+}
+
+.btn-ap-primary:hover {
+  background: var(--w90);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.35);
+}
+
+.btn-ap-accent {
+  background: var(--site-orange);
+  color: var(--black);
+}
+
+.btn-ap-accent:hover {
+  background: #ff6836;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 35px rgba(255, 82, 24, 0.6);
+}
+
+/* ── FLOATING ANIMATED ORBS ── */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.08); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+/* ── FADE UP REVEAL ── */
+.reveal-fade-up {
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
